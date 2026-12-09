@@ -4,7 +4,7 @@ from discord import Attachment
 from config import Config
 from log import log
 
-async def create_issue(config: Config, title: str, description: str):
+async def create_issue(config: Config, title: str, description: str) -> str:
     async with ClientSession() as session:
         async with session.post(
             url=config.issues_url,
@@ -16,7 +16,9 @@ async def create_issue(config: Config, title: str, description: str):
             headers={'PRIVATE-TOKEN': config.tracker_token},
         ) as response:
             log.debug(response)
-            log.debug(await response.json())
+            responseDict = await response.json()
+            log.debug(responseDict)
+            return responseDict.get('web_url')
 
 async def upload_attachments(
     config: Config,
@@ -37,8 +39,8 @@ async def upload_attachments(
                 data=data,
                 headers={'PRIVATE-TOKEN': config.tracker_token}
             ) as response:
-                responseDict = await response.json()
                 log.debug(response)
+                responseDict = await response.json()
                 log.debug(responseDict)
                 results.append(responseDict.get('markdown'))
 
