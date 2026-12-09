@@ -16,6 +16,7 @@ class Config:
         self.tracker_token = _get(dict, 'tracker-token', _is_str, 'a string')
         self.issues_url = _get(dict, 'issues-url', _is_str, 'a string')
         self.attach_url = _get(dict, 'attachments-url', _is_str, 'a string')
+        self.issue_label = _get(dict, 'issue-label', _is_str, 'a string')
         self.max_title = _get(dict, 'max-title-length', _is_int, 'an integer')
         self.begun_emoji = _get(dict, 'begun-emoji', _is_str, 'a string')
         self.success_emoji = _get(dict, 'success-emoji', _is_str, 'a string')

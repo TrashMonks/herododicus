@@ -10,7 +10,7 @@ async def create_issue(config: Config, title: str, description: str):
             json={
                 'title': title,
                 'description': description,
-                'labels': 'source::cryptogull',
+                'labels': config.issue_label,
             },
             headers={'PRIVATE-TOKEN': config.tracker_token},
         ) as response:
