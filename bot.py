@@ -72,6 +72,7 @@ class Bot(Client):
             description = f'<{message.author.display_name}> {description}'
 
         attachmentTexts = await upload_attachments(self.config, attachments)
+        attachmentTextJoined = '\n'.join(attachmentTexts)
 
         description = f'''\
 Cross-posted by {interaction.user.display_name}
@@ -80,7 +81,7 @@ Message ([jump]({message.jump_url})):
 
 > {description}
 
-{'\n'.join(attachmentTexts)}'''
+{attachmentTextJoined}'''
 
         await create_issue(self.config, title=title, description=description)
         await message.add_reaction(self.config.success_emoji)
