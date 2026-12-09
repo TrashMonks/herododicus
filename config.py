@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Any, TypeGuard, TypeVar, cast
+from typing import Any, TypeGuard, TypeVar
 import toml
 from log import log
 
@@ -12,7 +12,6 @@ class Config:
 
         self.discord_token = _get(dict, 'discord-token', _is_str, 'a string')
         self.guild = _get(dict, 'guild', _is_str, 'a string')
-        self.roles = _get(dict, 'roles', _is_str_list, 'a list of strings')
         self.tracker_token = _get(dict, 'tracker-token', _is_str, 'a string')
         self.issues_url = _get(dict, 'issues-url', _is_str, 'a string')
         self.attach_url = _get(dict, 'attachments-url', _is_str, 'a string')
@@ -41,8 +40,3 @@ def _is_int(value: Any) -> TypeGuard[int]:
 
 def _is_str(value: Any) -> TypeGuard[str]:
     return isinstance(value, str)
-
-def _is_str_list(value: Any) -> TypeGuard[list[str]]:
-    return (isinstance(value, list) and
-            all(isinstance(element, str)
-                for element in cast(list[Any], value)))

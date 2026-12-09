@@ -8,7 +8,6 @@ from discord import (
     app_commands
 )
 from discord.abc import Snowflake
-from discord.ext import commands
 from issue import create_issue, upload_attachments
 from config import Config
 from log import log
@@ -27,7 +26,6 @@ class Bot(Client):
 
         @self.tree.context_menu()
         @app_commands.guild_only
-        @commands.has_any_role(*self.config.roles)
         async def bug(interaction: Interaction, message: Message) -> None:
             try:
                 await self._process(interaction, message)
