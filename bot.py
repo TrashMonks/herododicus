@@ -81,13 +81,16 @@ Message ([jump]({message.jump_url})):
 
 {attachmentTextJoined}'''
 
-        url = await create_issue(
+        issue_url = await create_issue(
             self.config,
             title=title,
             description=description
         )
         await message.add_reaction(self.config.success_emoji)
         await interaction.followup.send(
-            f'{self.config.success_text}\n\n{url}',
-            ephemeral=True
+            self.config.success_text.format(
+                issue_url=issue_url,
+                jump_url=message.jump_url,
+            ),
+            ephemeral=True,
         )
